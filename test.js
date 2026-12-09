@@ -4,9 +4,6 @@ const mongoose = require('mongoose');
 const connectDB = require('./connectMongoDB.js');
 const Course = require('./defCourse.js');
 
-// 引入查詢函式 匯出物件再用{}擴充
-const getCoursesByGrade = require('./courses.js');
-
 // 測試資料
 /*
   courseName: String, //課名
