@@ -5,7 +5,7 @@ const connectDB = require('./connectMongoDB.js');
 const Course = require('./defCourse.js');
 
 // 引入查詢函式 匯出物件再用{}擴充
-const getCoursesByGrade = require('./app.js');
+const getCoursesByGrade = require('./courses.js');
 
 // 測試資料
 /*
@@ -73,9 +73,6 @@ async function main() {
   //匯入測試課程
   await Course.insertMany(Samplecourses);
   console.log('課程資料匯入完成');
-
-  const result = await getCoursesByGrade(2);
-  console.log('大二課程：', result);
 
   //關閉資料庫連線
   await mongoose.connection.close();
