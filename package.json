@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/anbang0921/course-slot-review#readme",
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "mongodb": "^7.10.0"
