@@ -6,12 +6,16 @@ module.exports = function(db){
     router.get('/courses',async(req, res)=>{
         try{
             const grade = Number(req.query.grade);
+            const semester = Number(req.query.semester);
             if(grade!=1 && grade!=2 && grade!=3 && grade!=4){
                 return res.status(400).json({error:'年級不正確'});
             }
+            if(semester!=1 && semester!=2){
+                return res.status(400).json({error:'incorrect semester'});
+            }
             const courses = await db
             .collection('coursesName')
-            .find({grade:grade})
+            .find({grade:grade, semester:semester})
             .toArray();
             res.json(courses);
         } catch(err){
