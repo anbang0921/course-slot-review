@@ -39,24 +39,34 @@
                 row.insertCell();
             }
         }
+
         for (let c = 1; c < 6; c++) {
             t.rows[0].cells[c].textContent = "星期" + c;
         }
+
         for (let r = 1; r < 10; r++) {
             t.rows[r].cells[0].textContent = "第" + (r) + "節\n" + times[r - 1];
         }
+
         //搜尋輸入
         function coursefind() {
+            for (let r = 1; r < 10; r++) {
+                for (let c = 1; c < 6; c++) {
+                    t.rows[r].cells[c].textContent = "";
+                }
+            }
             coursedef.forEach(function (c) {
                 if (grade.value == c.grade && semester.value == c.semester) {
                     c.schedule.forEach(function (s) {
-                        s.nthClass.forEach(function (classNum) {
-                            t.rows[s.day].cells[s.nthClass].textContent = c.courseName + c.professor;
+                        s.nthClass.forEach(function (nth) {
+                            t.rows[nth].cells[s.day].textContent = c.courseName + c.professor;
                         });
                     });
                 }
             });
         }
+        grade.addEventListener("change", coursefind);
+        semester.addEventListener("change", coursefind);
     </script>
 </body>
 
