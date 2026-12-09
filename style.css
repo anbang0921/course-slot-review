@@ -1,0 +1,28 @@
+table {
+    border-collapse: collapse;
+}
+
+td {
+    white-space: pre-line;
+    min-width: 120px;
+    height: 10px;
+    border: 1px solid grey;
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+    vertical-align: top;
+}
+@media (max-width: 600px) {
+    td {
+        min-width: 80px;
+        font-size: 10px;
+        padding: 3px;
+    }
+}
+
+select {
+    margin-top: 10px;
+    width: 100px;
+    height: 30px;
+    font-size: 14px;
+}
