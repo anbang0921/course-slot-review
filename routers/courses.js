@@ -1,6 +1,5 @@
 const express = require('express');
 
-
 module.exports = function(db){
     const router = express.Router();
     router.get('/courses',async(req, res)=>{
@@ -16,6 +15,7 @@ module.exports = function(db){
             const courses = await db
             .collection('courses')
             .find({grade:grade, semester:semester})
+            .project({ coursesName: 1, professor: 1, schedule: 1 })
             .toArray();
             res.json(courses);
         } catch(err){
