@@ -2,8 +2,10 @@
   "name": "finalproject_-course",
   "version": "1.0.0",
   "description": "",
-  "main": "test.js",
+  "main": "app.js",
   "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -17,4 +19,5 @@
     "mongodb": "^7.10.0",
     "mongoose": "^9.13.3"
   }
+  
 }

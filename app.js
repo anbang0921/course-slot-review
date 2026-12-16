@@ -2,30 +2,32 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
-const {MongoClient} = require('mongodb');
+const connectDB = require('./connectMongoDB'); 
 const coursesRouter = require('./routers/courses');
 const courseInfoRouter = require('./routers/course_info');
+const teacherInfoRouter = require('./routers/teacher_info');
+const timeTableRouter = require('./routers/timetable');
+const RLrouter = require("./routers/register_login");
+
 
 const app = express();
-const PORT = process.env.PORT
-const mongo_url = process.env.mongo_url;  
-const db_name = process.env.db_name;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 
 async function startServer(){
-    const client = new MongoClient(mongo_url);
     try{
-        await client.connect();
-        console.log('success connect mongodb');
-        const db = client.db(db_name);
-        app.use('/api', coursesRouter(db));
-        app.use('/api', courseInfoRouter(db));
+        await connectDB(); // 連線到 MongoDB (Mongoose)
+        app.use('/api', coursesRouter);      
+        app.use('/api', courseInfoRouter);   
+        app.use('/api', teacherInfoRouter);
+        app.use('/api', timeTableRouter);
+        app.use('/api', RLrouter);
         app.listen(PORT, () => {
-            console.log(`server running：http://localhost:${PORT}`);
+        console.log(`server running：http://localhost:${PORT}`);
         });
-    }catch(err){
+    }catch (err){
         console.error('server failed：', err);
         process.exit(1);
     }
