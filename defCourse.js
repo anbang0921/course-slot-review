@@ -2,13 +2,17 @@
 const mongoose = require('mongoose');
 
 const coursedef = new mongoose.Schema({ //定義格式
-    
+
+  courseCode: String, //課號
   courseName: String, //課名
+  className: String,  //班級
   professor: String,  //教授
+  credits: Number,    //學分
+  category: String,   //必修或選修 A-必修、B-選修
   grade: Number,      //年級 1代表大一 2代表大二 3代表大三 4代表大四
   semester: Number,   //1 2學期
   schedule: [{        //星期幾 + 第幾節
-    day: Number, 
+    day: Number,
     nthClass: [Number] 
   }]
 
