@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
+    "import": "node importCourses.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -19,5 +20,4 @@
     "mongodb": "^7.10.0",
     "mongoose": "^9.13.3"
   }
-  
 }
