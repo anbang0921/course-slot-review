@@ -2,8 +2,9 @@
   "name": "finalproject_-course",
   "version": "1.0.0",
   "description": "",
-  "main": "test.js",
+  "main": "importCourses.js",
   "scripts": {
+    "start": "importCourses.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
