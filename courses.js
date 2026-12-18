@@ -1,5 +1,5 @@
-const express = require('express');
 
+const express = require('express');
 
 module.exports = function(db){
     const router = express.Router();
@@ -14,7 +14,7 @@ module.exports = function(db){
                 return res.status(400).json({error:'incorrect semester'});
             }
             const courses = await db
-            .collection('coursesName')
+            .collection('courses')
             .find({grade:grade, semester:semester})
             .toArray();
             res.json(courses);

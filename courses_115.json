@@ -1,0 +1,2801 @@
+[
+  {
+    "year": 115,
+    "courseCode": "B57032PA",
+    "courseName": "物聯網技術與應用",
+    "className": "3年A班",
+    "professor": "趙志民",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570332J",
+    "courseName": "系統與網路管理實務",
+    "className": "3年A班",
+    "professor": "顏家珩",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570264Z",
+    "courseName": "程式設計檢定",
+    "className": "2年A班",
+    "professor": "顏家珩",
+    "credits": 0,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          11,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703S01",
+    "courseName": "數值分析",
+    "className": "3年B班",
+    "professor": "翁世光",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年L班",
+    "professor": "鄭錫齊",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702R97",
+    "courseName": "數位影像處理",
+    "className": "2年A班",
+    "professor": "鄭錫齊",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57011RR",
+    "courseName": "計算機概論實習",
+    "className": "1年A班",
+    "professor": "許為元",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5711M97",
+    "courseName": "微積分",
+    "className": "1年C班",
+    "professor": "楊名全",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          8,
+          9
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703660",
+    "courseName": "作業系統",
+    "className": "3年A班",
+    "professor": "林致宇",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年B班",
+    "professor": "葉春超",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5711M97",
+    "courseName": "微積分",
+    "className": "1年A班",
+    "professor": "許玉平",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          8,
+          9
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57022TS",
+    "courseName": "Python程式語言",
+    "className": "2年B班",
+    "professor": "蔡東佐",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702M57",
+    "courseName": "資料結構實習",
+    "className": "2年B班",
+    "professor": "蔡東佐",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702N57",
+    "courseName": "資料結構",
+    "className": "2年B班",
+    "professor": "蔡東佐",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57031RM",
+    "courseName": "專業校外實習(一)",
+    "className": "3年A班",
+    "professor": "馬尚彬",
+    "credits": 6,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 6,
+        "nthClass": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701V75",
+    "courseName": "離散數學",
+    "className": "1年A班",
+    "professor": "蔡宇軒",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M33",
+    "courseName": "程式設計",
+    "className": "1年C班",
+    "professor": "丁培毅",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M30",
+    "courseName": "程式設計實習",
+    "className": "1年C班",
+    "professor": "丁培毅",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57033MD",
+    "courseName": "iOS應用程式開發入門",
+    "className": "3年A班",
+    "professor": "潘世穎",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702988",
+    "courseName": "計算機組織學",
+    "className": "2年A班",
+    "professor": "辛華昀",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030OI",
+    "courseName": "圖論演算法",
+    "className": "3年A班",
+    "professor": "林清池",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年J班",
+    "professor": "阮議聰",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57021RP",
+    "courseName": "網頁程式設計",
+    "className": "2年A班",
+    "professor": "藍啟維",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570218K",
+    "courseName": "數位系統設計",
+    "className": "2年A班",
+    "professor": "辛華昀",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5711M97",
+    "courseName": "微積分",
+    "className": "1年B班",
+    "professor": "程華淮",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          8,
+          9
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702T0E",
+    "courseName": "機率論",
+    "className": "2年A班",
+    "professor": "程華淮",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          3,
+          4
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703M36",
+    "courseName": "程式語言",
+    "className": "3年A班",
+    "professor": "阮議聰",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703K59",
+    "courseName": "軟體工程",
+    "className": "3年A班",
+    "professor": "馬尚彬",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M33",
+    "courseName": "程式設計",
+    "className": "1年D班",
+    "professor": "張光遠",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年E班",
+    "professor": "曾志成",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570339Q",
+    "courseName": "計算機系統設計",
+    "className": "3年A班",
+    "professor": "嚴茂旭",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M30",
+    "courseName": "程式設計實習",
+    "className": "1年B班",
+    "professor": "張欽圳",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57022TS",
+    "courseName": "Python程式語言",
+    "className": "2年A班",
+    "professor": "顏家珩",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702988",
+    "courseName": "計算機組織學",
+    "className": "2年B班",
+    "professor": "馬永昌",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57011RR",
+    "courseName": "計算機概論實習",
+    "className": "1年B班",
+    "professor": "林韓禹",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57011RQ",
+    "courseName": "計算機概論",
+    "className": "1年B班",
+    "professor": "林韓禹",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年D班",
+    "professor": "許為元",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702T0E",
+    "courseName": "機率論",
+    "className": "2年B班",
+    "professor": "許玉平",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年C班",
+    "professor": "蔡東佐",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57013AU",
+    "courseName": "APCS 電腦視覺簡介",
+    "className": "1年A班",
+    "professor": "張欽圳",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570224N",
+    "courseName": "程式競賽技巧導論",
+    "className": "2年A班",
+    "professor": "林清池",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          11,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M30",
+    "courseName": "程式設計實習",
+    "className": "1年A班",
+    "professor": "林川傑",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M33",
+    "courseName": "程式設計",
+    "className": "1年A班",
+    "professor": "林川傑",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年A班",
+    "professor": "林川傑",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 5,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703N54",
+    "courseName": "資料庫系統",
+    "className": "3年B班",
+    "professor": "鄭建富",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703991",
+    "courseName": "計算機結構",
+    "className": "3年A班",
+    "professor": "馬永昌",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570124O",
+    "courseName": "產學巡禮導論",
+    "className": "1年A班",
+    "professor": "馬尚彬",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M30",
+    "courseName": "程式設計實習",
+    "className": "1年D班",
+    "professor": "張光遠",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年I班",
+    "professor": "張光遠",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M33",
+    "courseName": "程式設計",
+    "className": "1年B班",
+    "professor": "張欽圳",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57031SP",
+    "courseName": "企業實習",
+    "className": "3年A班",
+    "professor": "馬尚彬",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          1
+        ]
+      },
+      {
+        "day": 3,
+        "nthClass": [
+          1
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年K班",
+    "professor": "趙志民",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703NB2",
+    "courseName": "資訊安全導論",
+    "className": "3年A班",
+    "professor": "林韓禹",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701V75",
+    "courseName": "離散數學",
+    "className": "1年B班",
+    "professor": "蔡宇軒",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57011RQ",
+    "courseName": "計算機概論",
+    "className": "1年A班",
+    "professor": "許為元",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年G班",
+    "professor": "林致宇",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703N54",
+    "courseName": "資料庫系統",
+    "className": "3年A班",
+    "professor": "張雅惠",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57031EC",
+    "courseName": "資訊安全實務與管理",
+    "className": "3年A班",
+    "professor": "傅湘源",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702M57",
+    "courseName": "資料結構實習",
+    "className": "2年A班",
+    "professor": "林莊傑",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702N57",
+    "courseName": "資料結構",
+    "className": "2年A班",
+    "professor": "林莊傑",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年F班",
+    "professor": "林莊傑",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703660",
+    "courseName": "作業系統",
+    "className": "3年B班",
+    "professor": "顏家珩",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040UF",
+    "courseName": "29-資工系專題(二)",
+    "className": "4年H班",
+    "professor": "辛華昀",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5704N59",
+    "courseName": "資訊專題討論",
+    "className": "4年A班",
+    "professor": "藍啟維",
+    "credits": 1,
+    "category": "A-必修",
+    "grade": 4,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703P6G",
+    "courseName": "電腦圖學",
+    "className": "3年A班",
+    "professor": "翁世光",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 1,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57036BH",
+    "courseName": "AI Agent 與智慧型軟體系統開發",
+    "className": "3年A班",
+    "professor": "藍啟維",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702T0E",
+    "courseName": "機率論",
+    "className": "2年A班",
+    "professor": "藍啟維",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年E班",
+    "professor": "曾志成",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703M36",
+    "courseName": "程式語言",
+    "className": "3年B班",
+    "professor": "阮議聰",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701R9F",
+    "courseName": "數位邏輯實驗",
+    "className": "1年B班",
+    "professor": "曾志成",
+    "credits": 1,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701R9E",
+    "courseName": "數位邏輯",
+    "className": "1年B班",
+    "professor": "曾志成",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030TX",
+    "courseName": "嵌入式系統設計",
+    "className": "3年A班",
+    "professor": "辛華昀",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702P98",
+    "courseName": "演算法",
+    "className": "2年B班",
+    "professor": "林清池",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年F班",
+    "professor": "楊名全",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701S60",
+    "courseName": "線性代數",
+    "className": "1年B班",
+    "professor": "許玉平",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701S60",
+    "courseName": "線性代數",
+    "className": "1年A班",
+    "professor": "程華淮",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          3,
+          4
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5721M97",
+    "courseName": "微積分",
+    "className": "1年B班",
+    "professor": "程華淮",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          8,
+          9
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57031RN",
+    "courseName": "專業校外實習(二)",
+    "className": "3年A班",
+    "professor": "馬尚彬",
+    "credits": 6,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 6,
+        "nthClass": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5704NB8",
+    "courseName": "資訊專題(二)",
+    "className": "4年A班",
+    "professor": "馬尚彬",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702P98",
+    "courseName": "演算法",
+    "className": "2年A班",
+    "professor": "林清池",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702009",
+    "courseName": "JAVA程式設計",
+    "className": "2年A班",
+    "professor": "馬尚彬",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年I班",
+    "professor": "馬尚彬",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570132V",
+    "courseName": "程式設計(二)實習",
+    "className": "1年A班",
+    "professor": "林莊傑",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57040QM",
+    "courseName": "物件導向軟體工程",
+    "className": "4年A班",
+    "professor": "阮議聰",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 4,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M3J",
+    "courseName": "程式設計(二)",
+    "className": "1年A班",
+    "professor": "林莊傑",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570358L",
+    "courseName": "Flutter 跨平台 App 程式設計入門",
+    "className": "3年A班",
+    "professor": "潘世穎",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年G班",
+    "professor": "翁世光",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703NB2",
+    "courseName": "資訊安全導論",
+    "className": "3年A班",
+    "professor": "林韓禹",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57031JQ",
+    "courseName": "Android行動裝置軟體設計",
+    "className": "3年A班",
+    "professor": "林致宇",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5721M97",
+    "courseName": "微積分",
+    "className": "1年A班",
+    "professor": "許玉平",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          8,
+          9
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5704N59",
+    "courseName": "資訊專題討論",
+    "className": "4年B班",
+    "professor": "嚴茂旭",
+    "credits": 1,
+    "category": "A-必修",
+    "grade": 4,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年D班",
+    "professor": "林韓禹",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5721M97",
+    "courseName": "微積分",
+    "className": "1年C班",
+    "professor": "楊名全",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          8,
+          9
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57034R3",
+    "courseName": "資安攻防實務",
+    "className": "3年A班",
+    "professor": "傅湘源",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702021",
+    "courseName": "人工智慧",
+    "className": "2年A班",
+    "professor": "林川傑",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570264Z",
+    "courseName": "程式設計檢定",
+    "className": "2年A班",
+    "professor": "顏家珩",
+    "credits": 0,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57036BG",
+    "courseName": "深度學習理論與實務",
+    "className": "3年A班",
+    "professor": "張欽圳",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570124N",
+    "courseName": "程式競賽技巧導論",
+    "className": "1年A班",
+    "professor": "林莊傑",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          11,
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570234X",
+    "courseName": "微處理器原理與組合語言",
+    "className": "2年A班",
+    "professor": "蔡國煇",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年L班",
+    "professor": "蔡宇軒",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703Q0G",
+    "courseName": "編譯器",
+    "className": "3年A班",
+    "professor": "蔡宇軒",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B570132V",
+    "courseName": "程式設計(二)實習",
+    "className": "1年B班",
+    "professor": "林致宇",
+    "credits": 1,
+    "category": "B-選修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M3J",
+    "courseName": "程式設計(二)",
+    "className": "1年B班",
+    "professor": "林致宇",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703723",
+    "courseName": "系統程式",
+    "className": "3年A班",
+    "professor": "林致宇",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57021EB",
+    "courseName": "ASP.NET程式設計",
+    "className": "2年A班",
+    "professor": "林韓禹",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年J班",
+    "professor": "林清池",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年C班",
+    "professor": "丁培毅",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年H班",
+    "professor": "鄭建富",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702P36",
+    "courseName": "電腦網路",
+    "className": "2年B班",
+    "professor": "葉春超",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 4,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701M33",
+    "courseName": "程式設計",
+    "className": "1年A班",
+    "professor": "葉春超",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 5,
+        "nthClass": [
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57021Y4",
+    "courseName": "MATLAB 程式設計",
+    "className": "2年A班",
+    "professor": "張光遠",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5703K59",
+    "courseName": "軟體工程",
+    "className": "3年B班",
+    "professor": "蔡東佐",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年A班",
+    "professor": "林川傑",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年B班",
+    "professor": "張欽圳",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57031CX",
+    "courseName": "機器視覺理論與應用",
+    "className": "3年A班",
+    "professor": "張欽圳",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701R9F",
+    "courseName": "數位邏輯實驗",
+    "className": "1年A班",
+    "professor": "顏家珩",
+    "credits": 1,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          6,
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B57030UG",
+    "courseName": "28-資工系專題(一)",
+    "className": "3年K班",
+    "professor": "嚴茂旭",
+    "credits": 3,
+    "category": "B-選修",
+    "grade": 3,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 1,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 2,
+        "nthClass": [
+          5
+        ]
+      },
+      {
+        "day": 4,
+        "nthClass": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5701R9E",
+    "courseName": "數位邏輯",
+    "className": "1年A班",
+    "professor": "顏家珩",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 1,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 3,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "year": 115,
+    "courseCode": "B5702P36",
+    "courseName": "電腦網路",
+    "className": "2年A班",
+    "professor": "葉春超",
+    "credits": 3,
+    "category": "A-必修",
+    "grade": 2,
+    "semester": 2,
+    "schedule": [
+      {
+        "day": 2,
+        "nthClass": [
+          2,
+          3,
+          4
+        ]
+      }
+    ]
+  }
+]
