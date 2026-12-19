@@ -10,9 +10,18 @@
 
 <body>
     <header></header>
+    <div>
+        <button onclick="location.href='web.html'">課表</button>
+        <button onclick="location.href='review.html'">評論</button>
+        <button onclick="location.href='login.html'">登入</button>
+    </div>
 
     <main>
-        <table id="t"></table>
+
+        <div style="display:flex; gap:20px; align-items:flex-start">
+            <table id="t"></table>
+            <table id="t2"></table>
+        </div>
         <select id="grade">
             <option value="">請選擇年級</option>
             <option value="1">大一</option>
@@ -25,48 +34,141 @@
             <option value="1">上學期</option>
             <option value="2">下學期</option>
         </select>
+        <select id="professor">
+            <option value="">全部教授</option>
+        </select>
+        <br>
+        <button id="save">Save</button>
+        <button id="delete">Delete</button>
     </main>
 
     <footer></footer>
-    <script src=testingcourse.js></script>
     <script>
         let times = ["06:20\n~\n08:10", "08:20\n~\n09:10", "10:20\n~\n11:10", "11:15\n~\n12:05", "12:10\n~\n13:00",
             "13:10\n~\n14:00", "14:10\n~\n15:00", "15:10\n~\n16:00", "16:05\n~\n16:55"];
         //格子座標
-        for (let r = 0; r < 10; r++) {
-            let row = t.insertRow();
-            for (let c = 0; c < 6; c++) {
-                row.insertCell();
-            }
-        }
-
-        for (let c = 1; c < 6; c++) {
-            t.rows[0].cells[c].textContent = "星期" + c;
-        }
-
-        for (let r = 1; r < 10; r++) {
-            t.rows[r].cells[0].textContent = "第" + (r) + "節\n" + times[r - 1];
-        }
-
-        //搜尋輸入
-        function coursefind() {
-            for (let r = 1; r < 10; r++) {
-                for (let c = 1; c < 6; c++) {
-                    t.rows[r].cells[c].textContent = "";
+        for (let table of [t, t2]) {
+            for (let r = 0; r < 10; r++) {
+                let row = table.insertRow();
+                for (let c = 0; c < 6; c++) {
+                    row.insertCell();
                 }
             }
-            coursedef.forEach(function (c) {
-                if (grade.value == c.grade && semester.value == c.semester) {
-                    c.schedule.forEach(function (s) {
-                        s.nthClass.forEach(function (nth) {
-                            t.rows[nth].cells[s.day].textContent = c.courseName + c.professor;
-                        });
+
+            for (let c = 1; c < 6; c++) {
+                table.rows[0].cells[c].textContent = "星期" + c;
+            }
+
+            for (let r = 1; r < 10; r++) {
+                table.rows[r].cells[0].textContent = "第" + (r) + "節\n" + times[r - 1];
+            }
+        }
+
+        let required = [];  // 選的年級的必修(A)
+        let electives = [];
+        let picked = [];    // 左邊選的課
+        let saved = [];
+
+        //篩選
+        async function coursefind() {
+            required = [];
+            electives = [];
+            if (grade.value && semester.value) {
+                // 後端一定要帶年級，所以 4 個年級各抓一次
+                for (let g = 1; g <= 4; g++) {
+                    const res = await fetch("/courses?grade=" + g + "&semester=" + semester.value);
+                    const courses = await res.json();
+
+                    courses.forEach(function (c) {
+                        if (c.category.startsWith("B")) electives.push(c);
+                        else if (g == grade.value) required.push(c);
                     });
                 }
+            }
+            picked = required.slice(); // 必修預設已選、已儲存
+            saved = required.slice();
+            show();
+        }
+
+        //對每一門課的每一格執行 fn（超出表格範圍的會略過）
+        function each(list, fn) {
+            list.forEach(function (c) {
+                c.schedule.forEach(function (s) {
+                    s.nthClass.forEach(function (nth) {
+                        if (t.rows[nth] && t.rows[nth].cells[s.day]) {
+                            fn(c, nth, s.day);
+                        }
+                    });
+                });
             });
         }
+
+        //把一門課放進一格
+        function put(table, c, nth, day, withButton) {
+            let div = document.createElement("div");
+            div.textContent = c.courseName + c.professor;
+
+            if (withButton) {
+                let btn = document.createElement("button");
+                btn.className = "pick";
+                btn.textContent = picked.includes(c) ? "－" : "＋";
+                btn.onclick = function () { toggle(c); };
+                div.appendChild(btn);
+            }
+            table.rows[nth].cells[day].appendChild(div);
+        }
+
+        function show() {
+            for (let table of [t, t2]) {
+                for (let r = 1; r < 10; r++) {
+                    for (let c = 1; c < 6; c++) {
+                        table.rows[r].cells[c].textContent = "";
+                    }
+                }
+            }
+
+            //必修顯示，空堂選修
+            let taken = {};
+            each(required, function (c, nth, day) {
+                taken[nth + "-" + day] = true;
+                put(t, c, nth, day, true);
+            });
+            each(electives, function (c, nth, day) {
+                if (!taken[nth + "-" + day]) put(t, c, nth, day, true);
+            });
+
+            // 右邊：已儲存的課
+            each(saved, function (c, nth, day) {
+                put(t2, c, nth, day, false);
+            });
+        }
+
+        //選或取消
+        function toggle(c) {
+            if (picked.includes(c)) {
+                picked = picked.filter(function (x) { return x != c; });
+            } else {
+                picked.push(c);
+            }
+            show();
+        }
+
+        //所有空堂選項
         grade.addEventListener("change", coursefind);
         semester.addEventListener("change", coursefind);
+
+        //Save
+        save.addEventListener("click", function () {
+            saved = picked.slice();
+            show();
+        });
+
+        //Delete
+        document.getElementById("delete").addEventListener("click", function () {
+            picked = required.slice();
+            saved = required.slice();
+            show();
+        });
     </script>
 </body>
 

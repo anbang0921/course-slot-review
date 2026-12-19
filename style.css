@@ -26,3 +26,32 @@ select {
     height: 30px;
     font-size: 14px;
 }
+
+.tables {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+button {
+    margin-top: 10px;
+    width: 80px;
+    height: 30px;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .tables {
+        flex-direction: column; /* 窄螢幕改成上下排 */
+        align-items: stretch;
+    }
+}
+
+button.pick {
+    font-size: 8px;
+    padding: 0;
+    width: 14px;
+    height: 14px;
+    line-height: 1;
+    margin-left: 3px;
+}

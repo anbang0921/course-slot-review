@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>review</title>
+    <style>
+        select {
+            margin-top: 10px;
+            width: 90px;
+            height: 30px;
+            font-size: 14px;
+        }
+
+        input {
+            margin-top: 10px;
+            width: 200px;
+            height: 30px;
+            font-size: 14px;
+        }
+
+        #review {
+            margin-left: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .review-box {
+            margin: 20px auto 0;
+            width: 600px;
+            min-height: 100vh;
+            border: 1px solid #000;
+        }
+
+        .review-item {
+            padding: 15px 30px;
+            border-top: 1px solid #ccc;
+            text-align: left;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .review-user-id {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .review-comment {
+            margin-left: 15px;
+        }
+
+        button {
+            margin-top: 10px;
+            width: 80px;
+            height: 30px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <button onclick="location.href='web.html'">課表</button>
+        <button onclick="location.href='review.html'">評論</button>
+        <button onclick="location.href='login.html'">登入</button>
+    </div>
+    <select id="professor">
+        <option value="">全部教授</option>
+    </select>
+    <select id="course">
+        <option value="">選擇課堂</option>
+    </select>
+    <div class="review-box">
+        <input id="review" placeholder="留言">
+        <div id="review-list"></div>
+    </div>
+
+    <script>
+        // 假資料
+        let courses = [
+            { _id: "c1", courseName: "微積分", professor: "楊名全" },
+            { _id: "c2", courseName: "微積分", professor: "許玉平" },
+            { _id: "c3", courseName: "程式設計", professor: "丁培毅" },
+            { _id: "c4", courseName: "程式設計", professor: "張光遠" },
+            { _id: "c5", courseName: "離散數學", professor: "蔡宇軒" },
+            { _id: "c6", courseName: "計算機概論", professor: "林韓禹" }
+        ];
+        let reviews = [
+            { courseId: "c1", userName: "小明", comment: "教授講解非常清楚，作業難度適中，推這堂課！" },
+            { courseId: "c2", userName: "小華", comment: "考試偏難，但教授很願意回答問題。" },
+            { courseId: "c3", userName: "阿傑", comment: "實作很多，收穫大。" },
+            { courseId: "c4", userName: "小美", comment: "老師很有耐心。" },
+            { courseId: "c5", userName: "大雄", comment: "證明題多，要多練習。" },
+            { courseId: "c1", userName: "小玲", comment: "上課節奏剛好。" }
+        ];
+        let info = {}; // 課程ID
+
+        //畫出選單
+        function start() {
+            courses.forEach(function (c) { info[c._id] = c; });
+            fillProfessor();
+            fillCourse();
+            showReviews();
+        }
+
+        //教授選單
+        function fillProfessor() {
+            let names = [];
+            courses.forEach(function (c) {
+                if (!names.includes(c.professor)) names.push(c.professor);
+            });
+            names.sort();
+            names.forEach(function (n) {
+                let opt = document.createElement("option");
+                opt.value = n;
+                opt.textContent = n;
+                professor.appendChild(opt);
+            });
+        }
+
+        //課堂選單
+        function fillCourse() {
+            let old = course.value;
+            course.length = 1;
+            let names = [];
+            courses.forEach(function (c) {
+                if (professor.value && c.professor != professor.value) return;
+                if (!names.includes(c.courseName)) names.push(c.courseName);
+            });
+            names.sort();
+            names.forEach(function (n) {
+                let opt = document.createElement("option");
+                opt.value = n;
+                opt.textContent = n;
+                course.appendChild(opt);
+            });
+            if (names.includes(old)) course.value = old;
+            else course.selectedIndex = 0;
+        }
+
+        //在評論區顯示一行提示
+        function showMessage(box, text) {
+            let div = document.createElement("div");
+            div.className = "review-item";
+            div.style.textAlign = "center";
+            div.textContent = text;
+            box.appendChild(div);
+        }
+
+        //塞選評論
+        function showReviews() {
+            let box = document.getElementById("review-list");
+            box.textContent = "";
+            if (!professor.value && !course.value) {
+                showMessage(box, "請選擇教授或課堂"); // 什麼都沒選
+                return;
+            }
+            let count = 0;
+
+            reviews.forEach(function (r) {
+                let c = info[r.courseId];
+                if (!c) return; // 找不到這門課就略過
+                if (professor.value && c.professor != professor.value) return;
+                if (course.value && c.courseName != course.value) return;
+                count++;
+
+                let item = document.createElement("div");
+                item.className = "review-item";
+
+                let user = document.createElement("div");
+                user.className = "review-user-id";
+                user.textContent = r.userName + "　" + c.courseName + " " + c.professor;
+
+                let comment = document.createElement("div");
+                comment.className = "review-comment";
+                comment.textContent = r.comment;
+
+                item.appendChild(user);
+                item.appendChild(comment);
+                box.appendChild(item);
+            });
+
+            if (count == 0) showMessage(box, "沒有符合的評論");
+        }
+
+        //留言
+        review.maxLength = 30;
+        review.addEventListener("keydown", function (e) {
+            if (e.key != "Enter" || e.isComposing) return; 
+            if (!review.value) return;
+            if (!professor.value || !course.value) {
+                alert("請先選擇教授和課堂");
+                return;
+            }
+
+            // 找出這位教授教的這門課
+            let target = courses.find(function (c) {
+                return c.courseName == course.value && c.professor == professor.value;
+            });
+            let user = JSON.parse(localStorage.getItem("user") || "null"); // 登入時存的
+            reviews.push({
+                courseId: target._id,
+                userName: user ? user.name : "訪客",
+                comment: review.value
+            });
+            review.value = "";
+            showReviews();
+        });
+
+        professor.addEventListener("change", function () {
+            fillCourse();
+            showReviews();
+        });
+        course.addEventListener("change", showReviews);
+
+        start();
+    </script>
+</body>
+
+</html>

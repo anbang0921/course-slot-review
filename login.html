@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+</html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            background: #e2e1e1;
+            border: 1px solid #383838;
+            border-radius: 4px;
+        }
+
+        input,
+        button {
+            padding: 6px 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 50%;
+            height: 40px;
+            font-size: 18px;
+            align-self: center;
+        }
+        a {
+            font-size: 14px;
+            text-align: center;
+        }
+
+        #msg {
+            color: #c00;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        #msg:empty {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <input id="id" placeholder="帳號">
+        <input id="ps" type="password" placeholder="密碼">
+        <button id="loginBtn">登入</button>
+        <div id="msg"></div>
+        
+        <a href="signup.html">註冊</a>
+    </div>
+
+    <script>
+        // 後端網址
+        let API = "";
+
+        //登入
+        async function login() {
+            if (loginBtn.disabled) return;
+
+            if (!id.value || !ps.value) {
+                msg.textContent = "請輸入帳號和密碼";
+                return;
+            }
+
+            msg.textContent = "";
+            loginBtn.disabled = true;
+            try {
+                const res = await fetch(API + "/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ studentId: id.value, password: ps.value })
+                });
+                const data = await res.json();
+
+                if (res.ok) {
+                    // 把登入人存在瀏覽器
+                    localStorage.setItem("user", JSON.stringify({ studentId: id.value, name: data.name }));
+                    location.href = "web.html";
+                    return;
+                }
+                msg.textContent = data.message || "登入失敗";
+            } catch (err) {
+                msg.textContent = "無法連線到後端";
+            }
+            loginBtn.disabled = false;
+        }
+
+        loginBtn.addEventListener("click", login);
+    </script>
+</body>
+
+</html>
