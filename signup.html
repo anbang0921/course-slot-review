@@ -63,14 +63,14 @@
 
     <script>
         // 後端網址
-        let API = "";
+        let API = "MONGO_URI = mongodb+srv://finalproject:CourseandComment@cluster0.vo1s6hd.mongodb.net/course-slot-review?retryWrites=true&w=majority";
 
         //註冊
         async function signup() {
             if (signupBtn.disabled) return;
 
             if (!/^\d{8}$/.test(id.value)) {
-                msg.textContent = "帳號格式錯誤";
+                msg.textContent = "帳號格式錯誤，請輸入 8 位數字";
                 return;
             }
             if (!pw.value) {

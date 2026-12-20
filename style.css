@@ -42,7 +42,7 @@ button {
 
 @media (max-width: 900px) {
     .tables {
-        flex-direction: column; /* 窄螢幕改成上下排 */
+        flex-direction: column;
         align-items: stretch;
     }
 }
