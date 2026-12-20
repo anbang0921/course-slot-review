@@ -6,16 +6,20 @@ router.get('/courses', async (req, res) => {
     try{
         const grade = Number(req.query.grade);
         const semester = Number(req.query.semester);
+        const className = req.query.className;
         const studentId = req.query.studentId;
         if(grade != 1 && grade != 2 && grade != 3 && grade != 4){
-            return res.status(400).json({ error: '年級不正確' });
+            return res.status(400).json({ error: 'incorrect grade' });
         }
         if(semester != 1 && semester != 2){
             return res.status(400).json({ error: 'incorrect semester' });
         }
+        if(className != 'A' && className != 'B'){
+            return res.status(400).json({ error: 'incorrect class' });
+        }
         let courses = await Course.find(
-            { grade: grade, semester: semester },
-            { courseName: 1, className: 1, professor: 1, schedule: 1 } 
+            { grade: grade, semester: semester, className: className },
+            { courseName: 1, professor: 1, schedule: 1 } 
         );
         if(studentId){
             const userClassTable = await classtable.findOne({ studentId, semester });
@@ -40,7 +44,7 @@ router.get('/courses', async (req, res) => {
         res.json(courses);
     }catch(err){
         console.error(err);
-        res.status(500).json({ error: '伺服器錯誤' });
+        res.status(500).json({ error: 'server error' });
     }
 });
 
