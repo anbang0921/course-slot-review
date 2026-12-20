@@ -21,7 +21,7 @@ router.post('/timetable', async (req, res)=> {
             }
             userClassTable = new classtable({ studentId, semester });
             const requiredCourses = await course.find(
-                { grade: grade, className: className, category: 'A', semester:semester }
+                { grade: grade, className: className, category: 'A', semester: semester }
             );
             const defaultClasses = [];
             for (const c of requiredCourses) {
