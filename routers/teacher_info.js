@@ -81,4 +81,36 @@ router.post('/review/:courseId', async (req, res) => {
         }
     }
 });
+
+router.delete('/review/:reviewId', async (req, res) => {
+    try{
+        const { studentId } = req.body;
+        const reviewId = req.params.reviewId;
+        if(!studentId){
+            return res.status(400).json({ error: 'no studentId' });
+        }
+        const deletedReview = await review.findOneAndDelete({
+            _id: reviewId,
+            studentId: studentId
+        });
+        if(!deletedReview){
+            return res.status(404).json({ error: 'no review or no permission ' });
+        }
+        return res.status(200).json({
+            message: 'has deleted',
+            deletedReview
+        });
+    }catch(err){
+        console.error(err);
+        if(err.name === 'ValidationError'){ 
+            return res.status(400).json({ error: 'validation error' });
+        }
+        else if(err.name === 'CastError'){
+            return res.status(400).json({ error: 'cast error' });
+        }
+        else{
+            return res.status(500).json({ error: 'server error' });
+        }
+    }
+});
 module.exports = router;
