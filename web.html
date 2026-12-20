@@ -71,10 +71,10 @@
 
         //篩選
         async function coursefind() {
+            const res = await fetch("/courses?grade=" + g + "&semester=" + semester.value);
             required = [];
             electives = [];
             if (grade.value && semester.value) {
-                // 後端一定要帶年級，所以 4 個年級各抓一次
                 for (let g = 1; g <= 4; g++) {
                     const res = await fetch("/courses?grade=" + g + "&semester=" + semester.value);
                     const courses = await res.json();
@@ -85,12 +85,12 @@
                     });
                 }
             }
-            picked = required.slice(); // 必修預設已選、已儲存
+            picked = required.slice();
             saved = required.slice();
             show();
         }
 
-        //對每一門課的每一格執行 fn（超出表格範圍的會略過）
+        //每一門課
         function each(list, fn) {
             list.forEach(function (c) {
                 c.schedule.forEach(function (s) {
@@ -127,17 +127,15 @@
                 }
             }
 
-            //必修顯示，空堂選修
+            //必修顯示空堂選修
             let taken = {};
-            each(required, function (c, nth, day) {
+            each(picked, function (c, nth, day) {
                 taken[nth + "-" + day] = true;
-                put(t, c, nth, day, true);
             });
-            each(electives, function (c, nth, day) {
-                if (!taken[nth + "-" + day]) put(t, c, nth, day, true);
+            each(required.concat(electives), function (c, nth, day) {
+                if (picked.includes(c) || !taken[nth + "-" + day]) put(t, c, nth, day, true);
             });
 
-            // 右邊：已儲存的課
             each(saved, function (c, nth, day) {
                 put(t2, c, nth, day, false);
             });
@@ -157,13 +155,11 @@
         grade.addEventListener("change", coursefind);
         semester.addEventListener("change", coursefind);
 
-        //Save
         save.addEventListener("click", function () {
             saved = picked.slice();
             show();
         });
 
-        //Delete
         document.getElementById("delete").addEventListener("click", function () {
             picked = required.slice();
             saved = required.slice();

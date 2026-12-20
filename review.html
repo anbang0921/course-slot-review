@@ -77,6 +77,8 @@
     </div>
 
     <script>
+        let API = "MONGO_URI = mongodb+srv://finalproject:CourseandComment@cluster0.vo1s6hd.mongodb.net/course-slot-review?retryWrites=true&w=majority";
+
         // 假資料
         let courses = [
             { _id: "c1", courseName: "微積分", professor: "楊名全" },
@@ -139,7 +141,6 @@
             else course.selectedIndex = 0;
         }
 
-        //在評論區顯示一行提示
         function showMessage(box, text) {
             let div = document.createElement("div");
             div.className = "review-item";
@@ -148,7 +149,7 @@
             box.appendChild(div);
         }
 
-        //塞選評論
+        //篩選評論
         function showReviews() {
             let box = document.getElementById("review-list");
             box.textContent = "";
@@ -185,9 +186,18 @@
         }
 
         //留言
-        review.maxLength = 30;
+        let loginUser = JSON.parse(localStorage.getItem("user") || "null");
+        review.maxLength = 30; // 評論最多 30 字
+        if (!loginUser) {
+            review.disabled = true;
+            review.placeholder = "請先登入才能留言";
+        }
         review.addEventListener("keydown", function (e) {
-            if (e.key != "Enter" || e.isComposing) return; 
+            if (e.key != "Enter" || e.isComposing) return;
+            if (!loginUser) {
+                alert("請先登入才能留言");
+                return;
+            }
             if (!review.value) return;
             if (!professor.value || !course.value) {
                 alert("請先選擇教授和課堂");
@@ -198,18 +208,12 @@
             let target = courses.find(function (c) {
                 return c.courseName == course.value && c.professor == professor.value;
             });
-            let user = JSON.parse(localStorage.getItem("user") || "null"); // 登入時存的
             reviews.push({
                 courseId: target._id,
-                userName: user ? user.name : "訪客",
+                userName: loginUser.name,
                 comment: review.value
             });
             review.value = "";
-            showReviews();
-        });
-
-        professor.addEventListener("change", function () {
-            fillCourse();
             showReviews();
         });
         course.addEventListener("change", showReviews);

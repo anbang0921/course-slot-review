@@ -2,9 +2,11 @@
   "name": "finalproject_-course",
   "version": "1.0.0",
   "description": "",
-  "main": "importCourses.js",
+  "main": "app.js",
   "scripts": {
-    "start": "importCourses.js",
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "import": "node importCourses.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -12,8 +14,10 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "mongodb": "^7.10.0",
     "mongoose": "^9.13.3"
   }
 }
