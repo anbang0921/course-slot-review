@@ -154,14 +154,14 @@
             let box = document.getElementById("review-list");
             box.textContent = "";
             if (!professor.value && !course.value) {
-                showMessage(box, "請選擇教授或課堂"); // 什麼都沒選
+                showMessage(box, "請選擇教授或課堂");
                 return;
             }
             let count = 0;
 
             reviews.forEach(function (r) {
                 let c = info[r.courseId];
-                if (!c) return; // 找不到這門課就略過
+                if (!c) return;
                 if (professor.value && c.professor != professor.value) return;
                 if (course.value && c.courseName != course.value) return;
                 count++;
@@ -187,7 +187,7 @@
 
         //留言
         let loginUser = JSON.parse(localStorage.getItem("user") || "null");
-        review.maxLength = 30; // 評論最多 30 字
+        review.maxLength = 30;
         if (!loginUser) {
             review.disabled = true;
             review.placeholder = "請先登入才能留言";
@@ -204,7 +204,7 @@
                 return;
             }
 
-            // 找出這位教授教的這門課
+            // 教授教的課
             let target = courses.find(function (c) {
                 return c.courseName == course.value && c.professor == professor.value;
             });

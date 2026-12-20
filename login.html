@@ -88,7 +88,7 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    // 把登入人存在瀏覽器
+                    // 把登入人
                     localStorage.setItem("user", JSON.stringify({ studentId: id.value, name: data.name }));
                     location.href = "web.html";
                     return;
