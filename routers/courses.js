@@ -28,7 +28,6 @@ router.get('/courses', async (req, res) => {
             if(userClassTable && userClassTable.myClasses.length > 0){
                 const occupiedSlots = new Set();
                 for (const item of userClassTable.myClasses) {
-                    totalCredits += Number(item.credits) || 0;
                     for (const period of (item.nthClass || [])) {
                         occupiedSlots.add(`${item.day}-${period}`);
                     }
@@ -44,7 +43,7 @@ router.get('/courses', async (req, res) => {
                 });
             }
         }
-        res.json({ totalCredits, courses });
+        res.json(courses);
     }catch(err){
         console.error(err);
         res.status(500).json({ error: 'server error' });
