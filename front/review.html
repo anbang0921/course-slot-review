@@ -4,78 +4,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>review</title>
-    <style>
-        select {
-            margin-top: 10px;
-            width: 90px;
-            height: 30px;
-            font-size: 14px;
-        }
-
-        input {
-            margin-top: 10px;
-            width: 200px;
-            height: 30px;
-            font-size: 14px;
-        }
-
-        #review {
-            margin-left: 20px;
-            margin-top: 20px;
-            margin-bottom: 20px;
-        }
-
-        #rating {
-            margin-top: 20px;
-            margin-bottom: 20px;
-        }
-
-        .review-box {
-            margin: 20px auto 0;
-            width: 600px;
-            min-height: 100vh;
-            border: 1px solid #000;
-        }
-
-        .review-item {
-            padding: 15px 30px;
-            border-top: 1px solid #ccc;
-            text-align: left;
-            line-height: 1.5;
-            word-wrap: break-word;
-        }
-
-        .review-user-id {
-            font-size: 15px;
-            margin-bottom: 4px;
-        }
-
-        .review-comment {
-            margin-left: 15px;
-        }
-
-        button {
-            margin-top: 10px;
-            width: 80px;
-            height: 30px;
-            font-size: 14px;
-        }
-    </style>
+    <title>選課評價網站</title>
+    <link rel="stylesheet" href="pages.css">
 </head>
 
-<body>
-    <div>
+<body class="review-page">
+    <div class="nav">
         <button onclick="location.href='web.html'">課表</button>
-        <button onclick="location.href='review.html'">評論</button>
-        <button onclick="location.href='login.html'">登入</button>
     </div>
-    <select id="professor">
-        <option value="">全部教授</option>
-    </select>
-    <select id="course">
-        <option value="">選擇課堂</option>
-    </select>
+    <div class="filters">
+        <select id="professor">
+            <option value="">全部教授</option>
+        </select>
+        <select id="course">
+            <option value="">選擇課堂</option>
+        </select>
+    </div>
     <div class="review-box">
         <input id="review" placeholder="留言">
         <select id="rating">
@@ -90,7 +34,7 @@
     </div>
 
     <script>
-        let API = "/api"; // 後端網址
+        let API = "http://127.0.0.1:4000/api"; // 後端網址
 
         let courses = [];
         let reviews = [];

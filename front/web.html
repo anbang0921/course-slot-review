@@ -4,16 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>classselect</title>
+    <title>選課評價網站</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header></header>
-    <div>
-        <button onclick="location.href='web.html'">課表</button>
+    <div class="nav">
         <button onclick="location.href='review.html'">評論</button>
-        <button onclick="location.href='login.html'">登入</button>
     </div>
 
     <main>
@@ -45,7 +43,7 @@
 
     <footer></footer>
     <script>
-        let API = "/api";
+        let API = "http://127.0.0.1:4000/api";
         let times = ["06:20\n~\n08:10", "08:20\n~\n09:10", "10:20\n~\n11:10", "11:15\n~\n12:05", "12:10\n~\n13:00",
             "13:10\n~\n14:00", "14:10\n~\n15:00", "15:10\n~\n16:00", "16:05\n~\n16:55"];
         //格子座標
@@ -106,12 +104,10 @@
                         }
                         courses.forEach(function (c) {
                             everyCourse.push(c);
+                            if (g != grade.value) return; //左邊只顯示選的年級
                             let category = c.category || "";
-                            if (category.startsWith("B")) electives.push(c);
-                            else if (g == grade.value) {
-                                if (category.startsWith("A")) required.push(c);
-                                else electives.push(c); //可以選的
-                            }
+                            if (category.startsWith("A")) required.push(c);
+                            else electives.push(c); //可以選的
                         });
                     }
                 } catch (err) {
