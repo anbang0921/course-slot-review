@@ -42,6 +42,7 @@ router.post('/timetable', async (req, res)=> {
             if(!Array.isArray(myClasses)){
                 return res.status(400).json({ error: 'invalid myClasses' });
             }
+            userClassTable.myClasses = myClasses;
         }
         await userClassTable.save();
         return res.json(userClassTable)
