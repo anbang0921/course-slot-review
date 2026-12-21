@@ -20,13 +20,15 @@ router.get('/courses', async (req, res) => {
         }
         let courses = await Course.find(
             filter,
-            { courseName: 1, className: 1, professor: 1, schedule: 1, category: 1 }
+            { courseName: 1, className: 1, professor: 1, schedule: 1, category: 1, credits: 1 }
         );
+        let totalCredits = 0;
         if(studentId){
             const userClassTable = await classtable.findOne({ studentId, semester });
             if(userClassTable && userClassTable.myClasses.length > 0){
                 const occupiedSlots = new Set();
                 for (const item of userClassTable.myClasses) {
+                    totalCredits += Number(item.credits) || 0;
                     for (const period of (item.nthClass || [])) {
                         occupiedSlots.add(`${item.day}-${period}`);
                     }
@@ -42,7 +44,7 @@ router.get('/courses', async (req, res) => {
                 });
             }
         }
-        res.json(courses);
+        res.json({ totalCredits, courses });
     }catch(err){
         console.error(err);
         res.status(500).json({ error: 'server error' });
