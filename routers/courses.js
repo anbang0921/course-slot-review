@@ -14,16 +14,13 @@ router.get('/courses', async (req, res) => {
         if(semester != 1 && semester != 2){
             return res.status(400).json({ error: 'incorrect semester' });
         }
-        if(className != 'A' && className != 'B'){
-            return res.status(400).json({ error: 'incorrect class' });
-        }
         const filter = { grade: grade, semester: semester };
         if(className){
             filter.className = `${grade}年${className}班`;
         }
         let courses = await Course.find(
             filter,
-            { courseName: 1, className: 1, professor: 1, schedule: 1 }
+            { courseName: 1, className: 1, professor: 1, schedule: 1, category: 1 }
         );
         if(studentId){
             const userClassTable = await classtable.findOne({ studentId, semester });
