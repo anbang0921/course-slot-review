@@ -5,7 +5,7 @@ const mongoose = require('mongoose');
 const userDef = new mongoose.Schema({ 
     studentId: { type: String, 
                  required: true,
-                 match: [/ ^\d{8}$ /, '學號為 8 位數字'], //需剛好八位數字用字串存
+                 match: [ /^\d{8}$/, '學號為 8 位數字'], //需剛好八位數字用字串存
                  unique: true }, //學號（必填、不能重複，有能提示 "已經被使用過了" 之功能）
     
     password: { type: String, 

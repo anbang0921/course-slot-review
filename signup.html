@@ -63,14 +63,14 @@
 
     <script>
         // 後端網址
-        let API = "https://localhost:3000";
+         let API = "http://127.0.0.1:4000/api";
 
         //註冊
         async function signup() {
-            if (signupBtn.disabled) return;
+            if (signupBtn.disabled) return; // 正在送出就不要再送一次
 
             if (!/^\d{8}$/.test(id.value)) {
-                msg.textContent = "帳號格式錯誤，請輸入 8 位數字";
+                msg.textContent = "帳號要是 8 位數字（學號）";
                 return;
             }
             if (!pw.value) {
@@ -78,14 +78,14 @@
                 return;
             }
             if (!userName.value || userName.value.length > 15) {
-                msg.textContent = "請輸入 1 到 15 字名稱";
+                msg.textContent = "使用者名稱要 1 到 15 個字";
                 return;
             }
 
             msg.textContent = "";
             signupBtn.disabled = true;
             try {
-                const res = await fetch(API + "/signup", {
+                const res = await fetch(API + "/register", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ studentId: id.value, name: userName.value, password: pw.value })
@@ -93,12 +93,12 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    // 註冊成功當作登入
-                    localStorage.setItem("user", JSON.stringify({ studentId: id.value, name: userName.value }));
+                    // 註冊成功就當作已登入
+                    localStorage.setItem("user", JSON.stringify({ studentId: data.studentId, name: data.name }));
                     location.href = "web.html";
                     return;
                 }
-                msg.textContent = data.message || "註冊失敗";
+                msg.textContent = data.error || "註冊失敗";
             } catch (err) {
                 msg.textContent = "無法連線到後端";
             }
@@ -106,7 +106,6 @@
         }
 
         signupBtn.addEventListener("click", signup);
-
     </script>
 </body>
 

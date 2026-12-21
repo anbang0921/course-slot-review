@@ -66,8 +66,8 @@
     </div>
 
     <script>
-        // 後端網址
-        let API = "https://localhost:3000";
+        let API = "http://127.0.0.1:4000/api";
+
         //登入
         async function login() {
             if (loginBtn.disabled) return;
@@ -88,12 +88,11 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    // 把登入人
-                    localStorage.setItem("user", JSON.stringify({ studentId: id.value, name: data.name }));
+                    localStorage.setItem("user", JSON.stringify({ studentId: data.studentId, name: data.name }));
                     location.href = "web.html";
                     return;
                 }
-                msg.textContent = data.message || "登入失敗";
+                msg.textContent = data.error || "登入失敗";
             } catch (err) {
                 msg.textContent = "無法連線到後端";
             }
