@@ -1,0 +1,63 @@
+table {
+    border-collapse: collapse;
+}
+
+td {
+    white-space: pre-line;
+    min-width: 120px;
+    height: 10px;
+    border: 1px solid grey;
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+    vertical-align: top;
+}
+@media (max-width: 600px) {
+    td {
+        min-width: 80px;
+        font-size: 10px;
+        padding: 3px;
+    }
+}
+
+select {
+    margin-top: 10px;
+    width: 100px;
+    height: 30px;
+    font-size: 14px;
+}
+.tables table { flex-shrink: 0; }
+.tables {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+button {
+    margin-top: 10px;
+    width: 80px;
+    height: 30px;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .tables {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+button.pick {
+    font-size: 8px;
+    padding: 0;
+    width: 14px;
+    height: 14px;
+    line-height: 1;
+    margin-left: 3px;
+}
+
+td div {
+    width: max-content;
+    max-width: 200px;
+}

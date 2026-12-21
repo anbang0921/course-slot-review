@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>classselect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header></header>
+    <div>
+        <button onclick="location.href='web.html'">課表</button>
+        <button onclick="location.href='review.html'">評論</button>
+        <button onclick="location.href='login.html'">登入</button>
+    </div>
+
+    <main>
+        <div class="tables">
+
+            <div>
+                <table id="t"></table>
+                <select id="grade">
+                    <option value="">請選擇年級</option>
+                    <option value="1">大一</option>
+                    <option value="2">大二</option>
+                    <option value="3">大三</option>
+                    <option value="4">大四</option>
+                </select>
+                <select id="semester">
+                    <option value="">請選擇學期</option>
+                    <option value="1">上學期</option>
+                    <option value="2">下學期</option>
+                </select>
+                <br>
+                <button id="save">Save</button>
+                <button id="delete">Reset</button>
+                <p id="msg"></p>
+            </div>
+            <table id="t2"></table>
+        </div>
+
+    </main>
+
+    <footer></footer>
+    <script>
+        let API = "http://127.0.0.1:4000/api";
+        let times = ["06:20\n~\n08:10", "08:20\n~\n09:10", "10:20\n~\n11:10", "11:15\n~\n12:05", "12:10\n~\n13:00",
+            "13:10\n~\n14:00", "14:10\n~\n15:00", "15:10\n~\n16:00", "16:05\n~\n16:55"];
+        //格子座標
+        for (let table of [t, t2]) {
+            for (let r = 0; r < 10; r++) {
+                let row = table.insertRow();
+                for (let c = 0; c < 6; c++) {
+                    row.insertCell();
+                }
+            }
+
+            for (let c = 1; c < 6; c++) {
+                table.rows[0].cells[c].textContent = "星期" + c;
+            }
+
+            for (let r = 1; r < 10; r++) {
+                table.rows[r].cells[0].textContent = "第" + (r) + "節\n" + times[r - 1];
+            }
+        }
+
+        let required = [];  // 選的年級的必修(A)
+        let electives = [];
+        let picked = [];
+        let saved = [];
+        let everyCourse = []; // 這個學期所有年級的所有課（讀回存過的課表要用）
+        let loginUser = JSON.parse(localStorage.getItem("user") || "null");
+
+        //篩選
+        function firstClass(list) {
+            let best = {};
+            list.forEach(function (c) {
+                let letter = c.className.replace(/^\d年/, "");
+                if (!best[c.courseName] || letter < best[c.courseName].letter) {
+                    best[c.courseName] = { letter: letter, course: c };
+                }
+            });
+            return list.filter(function (c) {
+                return best[c.courseName].course == c;
+            });
+        }
+
+        async function coursefind() {
+            required = [];
+            electives = [];
+            everyCourse = [];
+            msg.textContent = "";
+            if (grade.value && semester.value) {
+                try {
+                    for (let g = 1; g <= 4; g++) {
+                        const res = await fetch(API + "/courses?grade=" + g + "&semester=" + semester.value);
+                        const courses = await res.json();
+
+                        if (!res.ok) {
+                            msg.textContent = courses.error;
+                            required = [];
+                            electives = [];
+                            break;
+                        }
+                        courses.forEach(function (c) {
+                            everyCourse.push(c);
+                            let category = c.category || "";
+                            if (category.startsWith("B")) electives.push(c);
+                            else if (g == grade.value) {
+                                if (category.startsWith("A")) required.push(c);
+                                else electives.push(c); //可以選的
+                            }
+                        });
+                    }
+                } catch (err) {
+                    msg.textContent = "無法連線到後端";
+                    required = [];
+                    electives = [];
+                }
+            }
+            required = firstClass(required);
+            picked = required.slice();
+            saved = required.slice();
+            await loadSaved();
+            show();
+        }
+
+        //讀回存過的課表（存的課名是「課名 教授」）
+        async function loadSaved() {
+            if (!loginUser || !semester.value) return;
+            try {
+                const res = await fetch(API + "/timetable?studentId=" + loginUser.studentId + "&semester=" + semester.value);
+                if (!res.ok) return; // 404：還沒存過，用預設的必修
+                const data = await res.json();
+                // 每一筆存的課用「課名 教授|星期|節次」當記號，課程的每個時段都存過才算已儲存
+                let keys = data.myClasses.map(function (m) { return m.courseName + "|" + m.day + "|" + m.nthClass.join(); });
+                saved = everyCourse.filter(function (c) {
+                    return c.schedule.every(function (s) {
+                        return keys.includes(c.courseName + " " + c.professor + "|" + s.day + "|" + s.nthClass.join());
+                    });
+                });
+                picked = saved.slice();
+            } catch (err) {
+                msg.textContent = "無法讀取課表";
+            }
+        }
+
+        //把右邊已儲存的課存到後端
+        async function saveToServer() {
+            if (!grade.value || !semester.value) return;
+            if (!loginUser) {
+                alert("請先登入才能儲存");
+                return;
+            }
+            let myClasses = [];
+            saved.forEach(function (c) {
+                c.schedule.forEach(function (s, i) {
+                    myClasses.push({
+                        courseName: c.courseName + " " + c.professor,
+                        credits: i == 0 ? (c.credits || 0) : 0, // 同一門課只算一次學分
+                        day: s.day,
+                        nthClass: s.nthClass
+                    });
+                });
+            });
+            let body = JSON.stringify({
+                studentId: loginUser.studentId,
+                semester: Number(semester.value),
+                grade: Number(grade.value),
+                className: "A",
+                myClasses: myClasses
+            });
+            try {
+                // 第一次存，後端只會建立課表、不存 myClasses，所以送兩次
+                for (let i = 0; i < 2; i++) {
+                    const res = await fetch(API + "/timetable", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: body
+                    });
+                    if (!res.ok) {
+                        msg.textContent = (await res.json()).error;
+                        return;
+                    }
+                }
+                msg.textContent = "已儲存";
+            } catch (err) {
+                msg.textContent = "無法連線到後端";
+            }
+        }
+
+        //每一門課
+        function each(list, fn) {
+            list.forEach(function (c) {
+                c.schedule.forEach(function (s) {
+                    s.nthClass.forEach(function (nth) {
+                        if (t.rows[nth] && t.rows[nth].cells[s.day]) {
+                            fn(c, nth, s.day);
+                        }
+                    });
+                });
+            });
+        }
+
+        //把一門課放進一格
+        function put(table, c, nth, day, withButton) {
+            let div = document.createElement("div");
+            div.textContent = c.courseName + " " + c.professor;
+
+            if (withButton) {
+                let btn = document.createElement("button");
+                btn.className = "pick";
+                btn.textContent = picked.includes(c) ? "－" : "＋";
+                btn.onclick = function () { toggle(c); };
+                div.appendChild(btn);
+            }
+            table.rows[nth].cells[day].appendChild(div);
+        }
+
+        function show() {
+            for (let table of [t, t2]) {
+                for (let r = 1; r < 10; r++) {
+                    for (let c = 1; c < 6; c++) {
+                        table.rows[r].cells[c].textContent = "";
+                    }
+                }
+            }
+
+            //必修顯示空堂選修
+            let taken = {};
+            each(picked, function (c, nth, day) {
+                taken[nth + "-" + day] = true;
+            });
+            each(required.concat(electives), function (c, nth, day) {
+                if (picked.includes(c) || !taken[nth + "-" + day]) put(t, c, nth, day, true);
+            });
+
+            each(saved, function (c, nth, day) {
+                put(t2, c, nth, day, false);
+            });
+        }
+
+        //選或取消
+        function toggle(c) {
+            if (picked.includes(c)) {
+                picked = picked.filter(function (x) { return x != c; });
+            } else {
+                picked.push(c);
+            }
+            show();
+        }
+
+        //所有空堂選項
+        grade.addEventListener("change", coursefind);
+        semester.addEventListener("change", coursefind);
+
+        save.addEventListener("click", function () {
+            saved = picked.slice();
+            show();
+            saveToServer();
+        });
+
+        document.getElementById("delete").addEventListener("click", function () {
+            picked = required.slice();
+            saved = required.slice();
+            show();
+            saveToServer();
+        });
+    </script>
+</body>
+
+</html>
