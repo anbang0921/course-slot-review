@@ -9,7 +9,7 @@ router.post('/timetable', async (req, res)=> {
         if(!studentId){
             return res.status(400).json({ error : 'student id error'});
         }
-        if(!semester){
+        if(!semester || (semester != '1' && semester != '2')){
             return res.status(400).json({ error : 'incorrect semester'});
         }
         let userClassTable = await classtable.findOne(
@@ -21,7 +21,7 @@ router.post('/timetable', async (req, res)=> {
             }
             userClassTable = new classtable({ studentId, semester });
             const requiredCourses = await course.find(
-                { grade: grade, className: className, category: 'A', semester: semester }
+                { grade: grade, className: className, category: 'A-必修', semester: semester }
             );
             const defaultClasses = [];
             for (const c of requiredCourses) {
@@ -39,7 +39,9 @@ router.post('/timetable', async (req, res)=> {
             userClassTable.myClasses = defaultClasses;
         }
         else{
-            userClassTable.myClasses = myClasses;
+            if(!Array.isArray(myClasses)){
+                return res.status(400).json({ error: 'invalid myClasses' });
+            }
         }
         await userClassTable.save();
         return res.json(userClassTable)
