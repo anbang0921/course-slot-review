@@ -6,53 +6,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>signup</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: sans-serif;
-        }
-
-        .box {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding: 20px;
-            background: #e2e1e1;
-            border: 1px solid #383838;
-            border-radius: 4px;
-        }
-
-        input,
-        button {
-            padding: 6px 10px;
-            font-size: 16px;
-        }
-
-        button {
-            width: 50%;
-            height: 40px;
-            font-size: 18px;
-            align-self: center;
-        }
-
-        #msg {
-            color: #c00;
-            font-size: 14px;
-            text-align: center;
-        }
-
-        #msg:empty {
-            display: none;
-        }
-    </style>
+    <title>選課評價網站</title>
+    <link rel="stylesheet" href="pages.css">
 </head>
 
-<body>
+<body class="auth">
     <div class="box">
         <input id="id" placeholder="帳號">
         <input id="pw" type="password" placeholder="密碼">

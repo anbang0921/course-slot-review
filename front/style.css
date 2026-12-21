@@ -1,17 +1,52 @@
+:root {
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --border: #d0d5dd;
+    --head: #eef2ff;
+    --bg: #f7f8fa;
+    --text: #1f2937;
+}
+
+body {
+    margin: 0;
+    padding: 16px 24px 40px;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
 table {
     border-collapse: collapse;
+    background: #fff;
 }
 
 td {
     white-space: pre-line;
-    min-width: 120px;
+    min-width: clamp(100px, 5.5vw, 170px);
     height: 10px;
-    border: 1px solid grey;
-    font-size: 12px;
+    border: 1px solid var(--border);
+    font-size: clamp(12px, 0.72vw, 16px);
     text-align: center;
-    padding: 5px;
+    padding: clamp(5px, 0.4vw, 9px);
     vertical-align: top;
 }
+
+tr:first-child td,
+td:first-child {
+    background: var(--head);
+    font-weight: bold;
+}
+
+td:first-child {
+    min-width: clamp(70px, 4vw, 100px);
+}
+
 @media (max-width: 600px) {
     td {
         min-width: 80px;
@@ -25,20 +60,20 @@ select {
     width: 100px;
     height: 30px;
     font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
 }
-.tables table { flex-shrink: 0; }
+
+.tables table {
+    flex-shrink: 0;
+}
+
 .tables {
     display: flex;
     gap: 20px;
     align-items: flex-start;
     flex-wrap: wrap;
-}
-
-button {
-    margin-top: 10px;
-    width: 80px;
-    height: 30px;
-    font-size: 14px;
 }
 
 @media (max-width: 900px) {
@@ -48,16 +83,48 @@ button {
     }
 }
 
+button {
+    margin-top: 10px;
+    width: 80px;
+    height: 30px;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--head);
+    border-color: var(--accent);
+}
+
+.nav button {
+    margin-top: 0;
+}
+
 button.pick {
     font-size: 8px;
     padding: 0;
     width: 14px;
     height: 14px;
     line-height: 1;
+    margin-top: 0;
     margin-left: 3px;
 }
 
 td div {
     width: max-content;
-    max-width: 200px;
+    max-width: clamp(200px, 9.5vw, 280px);
+    margin: 0 auto 4px;
+}
+
+#msg {
+    color: #c00;
+    font-size: 14px;
+}
+
+#credits {
+    margin: 0 0 8px;
+    font-weight: bold;
 }

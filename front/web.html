@@ -10,7 +10,7 @@
 
 <body>
     <header></header>
-    <div>
+    <div class="nav">
         <button onclick="location.href='web.html'">課表</button>
         <button onclick="location.href='review.html'">評論</button>
         <button onclick="location.href='login.html'">登入</button>
@@ -20,6 +20,7 @@
         <div class="tables">
 
             <div>
+                <p id="credits"></p>
                 <table id="t"></table>
                 <select id="grade">
                     <option value="">請選擇年級</option>
@@ -45,7 +46,7 @@
 
     <footer></footer>
     <script>
-        let API = "/api";
+        let API = "http://127.0.0.1:4000/api";
         let times = ["06:20\n~\n08:10", "08:20\n~\n09:10", "10:20\n~\n11:10", "11:15\n~\n12:05", "12:10\n~\n13:00",
             "13:10\n~\n14:00", "14:10\n~\n15:00", "15:10\n~\n16:00", "16:05\n~\n16:55"];
         //格子座標
@@ -106,12 +107,10 @@
                         }
                         courses.forEach(function (c) {
                             everyCourse.push(c);
+                            if (g != grade.value) return; //左邊只顯示選的年級
                             let category = c.category || "";
-                            if (category.startsWith("B")) electives.push(c);
-                            else if (g == grade.value) {
-                                if (category.startsWith("A")) required.push(c);
-                                else electives.push(c); //可以選的
-                            }
+                            if (category.startsWith("A")) required.push(c);
+                            else electives.push(c); //可以選的
                         });
                     }
                 } catch (err) {
@@ -120,7 +119,9 @@
                     electives = [];
                 }
             }
-            required = firstClass(required);
+            let first = firstClass(required);
+            electives = electives.concat(required.filter(function (c) { return !first.includes(c); })); // 其他班、其他教授的同一門課，改成可以自己選
+            required = first;
             picked = required.slice();
             saved = required.slice();
             await loadSaved();
@@ -240,6 +241,10 @@
             each(saved, function (c, nth, day) {
                 put(t2, c, nth, day, false);
             });
+
+            let total = 0;
+            saved.forEach(function (c) { total += c.credits || 0; });
+            credits.textContent = "已儲存學分：" + total;
         }
 
         //選或取消
