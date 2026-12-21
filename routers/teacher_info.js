@@ -10,7 +10,7 @@ router.get('/professors', async (req, res) => {
         res.json(professors);
     } catch (err) {
         console.error(err);
-        res.status(500).json({ error: '伺服器錯誤' });
+        res.status(500).json({ error: 'server error' });
     }
 });
 
