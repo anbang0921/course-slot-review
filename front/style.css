@@ -26,11 +26,12 @@ select {
     height: 30px;
     font-size: 14px;
 }
-
+.tables table { flex-shrink: 0; }
 .tables {
     display: flex;
     gap: 20px;
     align-items: flex-start;
+    flex-wrap: wrap;
 }
 
 button {
@@ -54,4 +55,9 @@ button.pick {
     height: 14px;
     line-height: 1;
     margin-left: 3px;
+}
+
+td div {
+    width: max-content;
+    max-width: 200px;
 }
