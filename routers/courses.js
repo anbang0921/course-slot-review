@@ -17,10 +17,13 @@ router.get('/courses', async (req, res) => {
         if(className != 'A' && className != 'B'){
             return res.status(400).json({ error: 'incorrect class' });
         }
-        const dbClassName = `${grade}年${className}班`;
+        const filter = { grade: grade, semester: semester };
+        if(className){
+            filter.className = `${grade}年${className}班`;
+        }
         let courses = await Course.find(
-            { grade: grade, semester: semester, className: dbClassName },
-            { courseName: 1, professor: 1, schedule: 1 } 
+            filter,
+            { courseName: 1, className: 1, professor: 1, schedule: 1 }
         );
         if(studentId){
             const userClassTable = await classtable.findOne({ studentId, semester });
