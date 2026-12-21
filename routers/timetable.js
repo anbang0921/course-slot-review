@@ -20,8 +20,9 @@ router.post('/timetable', async (req, res)=> {
                 return res.status(400).json({ error: 'provide info' });
             }
             userClassTable = new classtable({ studentId, semester });
+            const fullClassName = (className === 'A' || className === 'B') ? `${grade}年${className}班`: className;
             const requiredCourses = await course.find(
-                { grade: grade, className: className, category: 'A-必修', semester: semester }
+                { grade: grade, className: fullClassName, category: 'A-必修', semester: semester }
             );
             const defaultClasses = [];
             for (const c of requiredCourses) {
