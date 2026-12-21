@@ -65,7 +65,8 @@ select {
     background: #fff;
 }
 
-.tables table {
+.tables table,
+.tables > div {
     flex-shrink: 0;
 }
 
@@ -124,7 +125,8 @@ td div {
     font-size: 14px;
 }
 
-#credits {
+#credits,
+.label {
     margin: 0 0 8px;
     font-weight: bold;
 }
