@@ -37,10 +37,12 @@
         <br>
         <button id="save">Save</button>
         <button id="delete">Reset</button>
+        <p id="msg"></p>
     </main>
 
     <footer></footer>
     <script>
+        let API = "http://127.0.0.1:4000/api";
         let times = ["06:20\n~\n08:10", "08:20\n~\n09:10", "10:20\n~\n11:10", "11:15\n~\n12:05", "12:10\n~\n13:00",
             "13:10\n~\n14:00", "14:10\n~\n15:00", "15:10\n~\n16:00", "16:05\n~\n16:55"];
         //格子座標
@@ -67,22 +69,38 @@
         let saved = [];
 
         //篩選
-        async function coursefind() {
-            const res = await fetch("/courses?grade=" + g + "&semester=" + semester.value);
+async function coursefind() {
             required = [];
             electives = [];
+            msg.textContent = "";
             if (grade.value && semester.value) {
-                for (let g = 1; g <= 4; g++) {
-                    const res = await fetch("/courses?grade=" + g + "&semester=" + semester.value);
-                    const courses = await res.json();
+                try {
+                    for (let g = 1; g <= 4; g++) {
+                        const res = await fetch(API + "/courses?grade=" + g + "&semester=" + semester.value);
+                        const courses = await res.json();
 
-                    courses.forEach(function (c) {
-                        if (c.category.startsWith("B")) electives.push(c);
-                        else if (g == grade.value) required.push(c);
-                    });
+                        if (!res.ok) {
+                            msg.textContent = courses.error;
+                            required = [];
+                            electives = [];
+                            break;
+                        }
+                        courses.forEach(function (c) {
+                            let category = c.category || "";
+                            if (category.startsWith("B")) electives.push(c);
+                            else if (g == grade.value) {
+                                if (category.startsWith("A")) required.push(c);
+                                else electives.push(c); //可以選的
+                            }
+                        });
+                    }
+                } catch (err) {
+                    msg.textContent = "無法連線到後端";
+                    required = [];
+                    electives = [];
                 }
             }
-            picked = required.slice();
+            picked = required.slice(); // 必修已選
             saved = required.slice();
             show();
         }
