@@ -39,14 +39,17 @@
                 <button id="delete">Reset</button>
                 <p id="msg"></p>
             </div>
+            <div>
+            <p class="label">我的課表</p>
             <table id="t2"></table>
+        </div>
         </div>
 
     </main>
 
     <footer></footer>
     <script>
-        let API = "http://127.0.0.1:4000/api";
+        let API = "/api";
         let times = ["06:20\n~\n08:10", "08:20\n~\n09:10", "10:20\n~\n11:10", "11:15\n~\n12:05", "12:10\n~\n13:00",
             "13:10\n~\n14:00", "14:10\n~\n15:00", "15:10\n~\n16:00", "16:05\n~\n16:55"];
         //格子座標
@@ -67,11 +70,11 @@
             }
         }
 
-        let required = [];  // 選的年級的必修(A)
+        let required = []; 
         let electives = [];
         let picked = [];
         let saved = [];
-        let everyCourse = []; // 這個學期所有年級的所有課（讀回存過的課表要用）
+        let everyCourse = []; 
         let loginUser = JSON.parse(localStorage.getItem("user") || "null");
 
         //篩選
@@ -120,7 +123,7 @@
                 }
             }
             let first = firstClass(required);
-            electives = electives.concat(required.filter(function (c) { return !first.includes(c); })); // 其他班、其他教授的同一門課，改成可以自己選
+            electives = electives.concat(required.filter(function (c) { return !first.includes(c); }));
             required = first;
             picked = required.slice();
             saved = required.slice();
@@ -128,14 +131,13 @@
             show();
         }
 
-        //讀回存過的課表（存的課名是「課名 教授」）
+        //讀回存過的課表
         async function loadSaved() {
             if (!loginUser || !semester.value) return;
             try {
                 const res = await fetch(API + "/timetable?studentId=" + loginUser.studentId + "&semester=" + semester.value);
-                if (!res.ok) return; // 404：還沒存過，用預設的必修
+                if (!res.ok) return; 
                 const data = await res.json();
-                // 每一筆存的課用「課名 教授|星期|節次」當記號，課程的每個時段都存過才算已儲存
                 let keys = data.myClasses.map(function (m) { return m.courseName + "|" + m.day + "|" + m.nthClass.join(); });
                 saved = everyCourse.filter(function (c) {
                     return c.schedule.every(function (s) {
