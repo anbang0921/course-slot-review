@@ -197,5 +197,5 @@ GET /api/courses?grade=1&semester=1
 ### 教師與評論相關 (`routers/teacher_info.js`)
 * 提供教授資訊與對應課程評論的查詢／新增介面。
 
-###使用AI部分
+### 使用AI部分
 * 資料庫的各種課程資訊室請AI做一個腳本去抓的
