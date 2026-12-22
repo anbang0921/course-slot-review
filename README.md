@@ -44,7 +44,7 @@
 |  - cors / express.json()          |
 +-----------------+-----------------+
                   |
-                  |  Mongoose ODM (MONGO_URI)
+                  |  Mongoose架構  (MONGO_URI)
                   v
 +------------------------------------+
 |      MongoDB Atlas 雲端資料庫       |
