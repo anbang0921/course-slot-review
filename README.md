@@ -25,14 +25,14 @@
 ### 請求與資料流架構
 
 ```text
-+-----------------------------------+
-|      使用者瀏覽器 (Frontend)       |
-|  front/ (HTML / CSS / Fetch API)  |
++------------------------------------+
+|      使用者瀏覽器 (Frontend)        |
+|  front/ (HTML / CSS / Fetch API)   |
 |  - login.html   (登入頁 / 預設首頁) |
-|  - signup.html  (註冊頁)           |
-|  - web.html     (排課表頁)         |
-|  - review.html  (課程評論頁)       |
-+-----------------+-----------------+
+|  - signup.html  (註冊頁)            |
+|  - web.html     (排課表頁)          |
+|  - review.html  (課程評論頁)        |
++-----------------+------------------+
                   |
                   |  HTTP / HTTPS (同源相對路徑 /api/*)
                   v
@@ -46,13 +46,13 @@
                   |
                   |  Mongoose ODM (MONGO_URI)
                   v
-+-----------------------------------+
-|      MongoDB Atlas 雲端資料庫      |
-|  - Users          (defUser.js)    |
-|  - Courses        (defCourse.js)  |
-|  - Reviews        (defReview.js)  |
++------------------------------------+
+|      MongoDB Atlas 雲端資料庫       |
+|  - Users          (defUser.js)     |
+|  - Courses        (defCourse.js)   |
+|  - Reviews        (defReview.js)   |
 |  - UserSchedules  (defUserSchedule)|
-+-----------------------------------+
++------------------------------------+
 ```
 
 ### 專案目錄結構
@@ -89,7 +89,7 @@ project/
 ## 環境設定與啟動步驟
 
 ### 1. 前置需求
-* [Node.js](https://nodejs.org/)（建議 LTS 版本）
+* [Node.js](https://nodejs.org/)
 * [MongoDB Atlas](https://www.mongodb.com/atlas) 帳號與可用的 Cluster
 
 ### 2. 安裝套件
@@ -101,7 +101,7 @@ npm install
 ```
 
 ### 3. 設定環境變數 (`.env`)
-在專案根目錄建立 `.env` 檔案（**請勿將 `.env` 提交至 GitHub**）：
+在專案根目錄建立 `.env` 檔案：
 
 ```env
 MONGO_URI=mongodb+srv://<帳號>:<密碼>@<cluster>.mongodb.net/<資料庫名稱>?retryWrites=true&w=majority
@@ -132,9 +132,6 @@ server running：http://localhost:3000
 ```
 
 打開瀏覽器前往 `http://localhost:3000/` 即可開始使用（前端統一透過相對路徑 `/api` 呼叫後端，無需手動寫死埠號）。
-
-### 6. 停止伺服器
-在執行中的終端機按下 `Ctrl + C`。
 
 ---
 
