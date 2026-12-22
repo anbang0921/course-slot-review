@@ -1,6 +1,6 @@
 # 選課課表與課程評論系統 (Course Slot & Review)
 
-一個專為大學生設計的排課與課程評價整合平台。使用者可以註冊／登入帳號、依年級與學期自動帶入必修課並篩選不衝堂的空堂選修、儲存個人課表，以及依教授或課程查詢與發表修課評論。
+一個專為海大資工系大學部設計的排課與課程評價整合平台。使用者可以註冊／登入帳號、依年級與學期自動帶入必修課並篩選不衝堂的空堂選修、儲存個人課表，以及依教授或課程查詢與發表修課評論。
 
 ---
 
@@ -195,17 +195,4 @@ GET /api/courses?grade=1&semester=1
 ```
 
 ### 教師與評論相關 (`routers/teacher_info.js`)
-* 提供教授資訊與對應課程評論的查詢／新增介面，詳細路徑請依 `routers/teacher_info.js` 內定義為準。
-
----
-
-## 部署至 Render
-
-1. **MongoDB Atlas 白名單**：前往 **Network Access** 新增 `0.0.0.0/0`（Allow Access from Anywhere），確保 Render 伺服器可連入資料庫。
-2. **確認前端 API 路徑**：確保 `front/` 底下所有 HTML 檔案的 `API` 變數皆設為相對路徑 `const API = "/api";`，避免寫死 `localhost` 或 `127.0.0.1`。
-3. **建立 Web Service**：
-   * 綁定包含最新程式碼的 GitHub 分支
-   * **Build Command**：`npm install`
-   * **Start Command**：`node app.js`
-   * **Environment Variables**：填入 `MONGO_URI` 等連線所需變數（`PORT` 由 Render 自動提供，無需手動設定）
-4. **安全提醒**：切勿將資料庫連線字串或密碼寫死在前端 HTML 或推上公開儲存庫；若曾誤傳，請至 MongoDB Atlas **Database Access** 立即更換密碼。
+* 提供教授資訊與對應課程評論的查詢／新增介面。
